@@ -1,0 +1,182 @@
+.reservas {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 20px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+@media (max-width: 760px) {
+  .reservas { grid-template-columns: 1fr; }
+}
+
+/* PLANO MESAS */
+.reservas__plano {
+  background: linear-gradient(160deg, var(--surface) 0%, var(--black-2) 100%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  opacity: 0;
+  animation: fadeUp 0.5s 0.1s both;
+}
+.reservas__legend {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--line);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+.leg { display: inline-flex; align-items: center; gap: 6px; }
+.leg i {
+  width: 10px; height: 10px; border-radius: 3px; display: inline-block;
+}
+.leg--free i { background: rgba(34,197,94,0.5); border: 1px solid var(--green); }
+.leg--sel  i { background: var(--green); box-shadow: 0 0 8px var(--green-glow); }
+.leg--busy i { background: rgba(239,68,68,0.4); border: 1px solid #ef4444; }
+
+.tables {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+@media (max-width: 380px) {
+  .tables { grid-template-columns: repeat(3, 1fr); }
+}
+
+.table {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  background: rgba(34,197,94,0.08);
+  border: 1.5px solid rgba(34,197,94,0.4);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: all var(--t-fast);
+  font-weight: 700;
+  color: var(--white);
+}
+.table:hover {
+  background: var(--green-soft);
+  border-color: var(--green);
+  transform: translateY(-2px);
+}
+.table__num {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 900;
+}
+.table__cap {
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.table.is-selected {
+  background: var(--green);
+  color: #000;
+  border-color: var(--green);
+  box-shadow: 0 6px 20px var(--green-glow);
+  transform: translateY(-3px) scale(1.04);
+}
+.table.is-selected .table__cap { color: rgba(0,0,0,0.7); }
+.table.is-busy {
+  background: rgba(239,68,68,0.1);
+  border-color: rgba(239,68,68,0.4);
+  color: rgba(255,255,255,0.4);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.table.is-busy::after {
+  content: 'OCUPADA';
+  position: absolute; bottom: 6px;
+  font-size: 8px; letter-spacing: 1.5px;
+  color: #ef4444;
+  font-weight: 800;
+}
+
+.reservas__hint {
+  margin-top: 14px;
+  font-size: 11px;
+  color: var(--muted-2);
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+/* FORM RESERVA */
+.reservas__form {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  opacity: 0;
+  animation: fadeUp 0.5s 0.25s both;
+}
+.reservas__form h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+.reserva-mesa-sel {
+  background: var(--green-soft);
+  border: 1px dashed var(--green);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.reserva-mesa-sel strong { color: var(--green); font-size: 14px; }
+
+.reservas__form .row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  margin-bottom: 12px;
+}
+.reservas__form label {
+  display: block;
+  font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--muted); font-weight: 600;
+  margin-bottom: 6px;
+}
+.reservas__form input,
+.reservas__form select,
+.reservas__form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--black-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--white);
+  transition: all var(--t-fast);
+  font-family: inherit;
+}
+.reservas__form select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%2322C55E' d='M6 8L0 0h12z'/></svg>");
+  background-repeat: no-repeat; background-position: right 14px center;
+  padding-right: 38px;
+}
+.reservas__form input:focus,
+.reservas__form select:focus,
+.reservas__form textarea:focus {
+  outline: none; border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--green-soft);
+}
+.reservas__form textarea { resize: vertical; margin-bottom: 16px; }
+
+/* WHATSAPP BTN */
+.btn--whatsapp {
+  width: 100%;
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(37,211,102,0.35);
+  border-radius: 999px;
+  padding: 16px 24px;
+}
+.btn--whatsapp:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px rgba(37,211,102,0.5);
+}
+.btn--whatsapp svg { flex-shrink: 0; }

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <title>ÑAWI Resto Bar · Menú Interactivo</title>
+  <meta name="description" content="Menú interactivo premium de ÑAWI Resto Bar — cortes, hamburguesas, alitas, cócteles y más." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/reset.css" />
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/preloader.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/navigation.css" />
+  <link rel="stylesheet" href="assets/css/sections.css" />
+  <link rel="stylesheet" href="assets/css/menu.css" />
+  <link rel="stylesheet" href="assets/css/rewards.css" />
+  <link rel="stylesheet" href="assets/css/feedback.css" />
+  <link rel="stylesheet" href="assets/css/location.css" />
+  <link rel="stylesheet" href="assets/css/reservas.css" />
+  <link rel="stylesheet" href="assets/css/whatsapp.css" />
+</head>
+<body class="is-loading">
+
+  <!-- ============== PRELOADER ============== -->
+  <div id="preloader" class="preloader">
+    <div class="preloader__bg">
+      <span class="blob blob--1"></span>
+      <span class="blob blob--2"></span>
+      <span class="blob blob--3"></span>
+    </div>
+
+    <div class="preloader__content">
+      <div class="preloader__welcome">
+        <span>B</span><span>i</span><span>e</span><span>n</span><span>v</span><span>e</span><span>n</span><span>i</span><span>d</span><span>o</span><span>s</span>
+      </div>
+
+      <div class="preloader__logo" aria-label="ÑAWI Resto Bar">
+        <svg class="logo-svg" viewBox="0 0 520 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="leafGrad" x1="0" x2="1">
+              <stop offset="0%" stop-color="#34D399"/>
+              <stop offset="100%" stop-color="#10B981"/>
+            </linearGradient>
+          </defs>
+          <text x="50%" y="58%" text-anchor="middle" class="logo-text" font-family="Playfair Display, serif" font-weight="900" font-size="120" fill="#fff">ÑAWI</text>
+          <path class="logo-leaf" d="M165 38 q14 -22 36 -10 q-12 22 -36 10 z" fill="url(#leafGrad)"/>
+          <g class="logo-cocktail">
+            <path d="M395 25 l40 0 l-20 28 z" fill="url(#leafGrad)"/>
+            <line x1="415" y1="53" x2="415" y2="75" stroke="url(#leafGrad)" stroke-width="3"/>
+            <circle cx="438" cy="22" r="4" fill="url(#leafGrad)"/>
+            <circle cx="447" cy="14" r="2.5" fill="url(#leafGrad)"/>
+            <circle cx="430" cy="10" r="2" fill="url(#leafGrad)"/>
+          </g>
+          <text x="50%" y="86%" text-anchor="middle" class="logo-sub" font-family="Poppins, sans-serif" font-weight="500" font-size="22" letter-spacing="14" fill="#22C55E">RESTO BAR</text>
+        </svg>
+      </div>
+
+      <div class="preloader__bar">
+        <div class="preloader__bar-fill"></div>
+      </div>
+      <div class="preloader__hint">Preparando tu experiencia…</div>
+    </div>
+  </div>
+
+  <!-- ============== APP SHELL ============== -->
+  <main id="app" class="app" aria-hidden="true">
+
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="topbar__brand">
+        <span class="topbar__logo">Ñ</span>
+        <span class="topbar__name">ÑAWI <em>Resto Bar</em></span>
+      </div>
+      <div class="topbar__hours">
+        <span class="dot"></span> MAR – SÁB · 16:00 a 00:00
+      </div>
+    </header>
+
+    <!-- SECTION CONTAINER (one section visible at a time) -->
+    <div class="stage" id="stage">
+
+      <!-- HOME -->
+      <section class="section section--home is-active" data-section="home">
+        <div class="home__bg">
+          <span class="home__blob home__blob--a"></span>
+          <span class="home__blob home__blob--b"></span>
+        </div>
+        <div class="home__inner">
+          <p class="home__pretitle">BIENVENIDOS A</p>
+          <h1 class="home__title">ÑAWI <span>Resto Bar</span></h1>
+          <p class="home__subtitle">Una experiencia gastronómica donde cada plato es una historia.</p>
+          <div class="home__cta">
+            <button class="btn btn--primary" data-goto="menu">Ver Menú</button>
+            <button class="btn btn--ghost" data-goto="reservas">Reservar Mesa</button>
+          </div>
+          <div class="home__chips">
+            <span>🥩 Cortes Premium</span>
+            <span>🍔 Hamburguesas</span>
+            <span>🍹 Cócteles</span>
+            <span>🍺 Cervezas</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- MENU CATEGORIES -->
+      <section class="section section--menu" data-section="menu">
+        <header class="section__header">
+          <p class="section__eyebrow">Explora</p>
+          <h2 class="section__title">Nuestro Menú</h2>
+          <p class="section__lead">Selecciona una categoría para ver los platos.</p>
+        </header>
+
+        <div class="cats" id="categoriesGrid"></div>
+      </section>
+
+      <!-- CATEGORY DETAIL -->
+      <section class="section section--detail" data-section="detail">
+        <header class="section__header detail__header">
+          <button class="btn btn--back" data-goto="menu" aria-label="Volver">
+            <span aria-hidden="true">←</span> Volver
+          </button>
+          <h2 class="section__title" id="detailTitle">Categoría</h2>
+          <p class="section__lead" id="detailLead"></p>
+        </header>
+        <div class="items" id="itemsList"></div>
+
+        <div class="detail__extras" id="detailExtras"></div>
+      </section>
+
+      <!-- REWARDS -->
+      <section class="section section--rewards" data-section="rewards">
+        <header class="section__header">
+          <p class="section__eyebrow">Programa</p>
+          <h2 class="section__title">ÑAWI Rewards</h2>
+          <p class="section__lead">Acumula puntos en cada visita y desbloquea recompensas exclusivas.</p>
+        </header>
+
+        <div class="rewards__grid">
+          <article class="reward-card reward-card--bronze">
+            <div class="reward-card__badge">Bronce</div>
+            <div class="reward-card__points">500 pts</div>
+            <h3>Bienvenida</h3>
+            <ul>
+              <li>10% en tu próxima visita</li>
+              <li>Cóctel de cortesía</li>
+              <li>Acceso a promos exclusivas</li>
+            </ul>
+          </article>
+
+          <article class="reward-card reward-card--silver featured">
+            <div class="reward-card__badge">Plata</div>
+            <div class="reward-card__points">1500 pts</div>
+            <h3>Aficionado</h3>
+            <ul>
+              <li>15% en cortes premium</li>
+              <li>Postre gratis los viernes</li>
+              <li>Reserva prioritaria</li>
+            </ul>
+            <span class="reward-card__tag">Más popular</span>
+          </article>
+
+          <article class="reward-card reward-card--gold">
+            <div class="reward-card__badge">Oro</div>
+            <div class="reward-card__points">3000 pts</div>
+            <h3>VIP ÑAWI</h3>
+            <ul>
+              <li>20% siempre</li>
+              <li>Botella de vino mensual</li>
+              <li>Mesa VIP reservada</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="rewards__form">
+          <h3>Únete al programa</h3>
+          <p>Registra tus datos y empieza a acumular puntos hoy.</p>
+          <form id="rewardsForm">
+            <div class="row">
+              <input type="text" name="name" placeholder="Nombre completo" required />
+              <input type="tel" name="phone" placeholder="Teléfono" required />
+            </div>
+            <input type="email" name="email" placeholder="Correo electrónico" required />
+            <button type="submit" class="btn btn--primary">Inscribirme</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- FEEDBACK -->
+      <section class="section section--feedback" data-section="feedback">
+        <header class="section__header">
+          <p class="section__eyebrow">Tu opinión cuenta</p>
+          <h2 class="section__title">¿Cómo fue tu experiencia?</h2>
+          <p class="section__lead">Califica nuestra atención, ambiente y comida.</p>
+        </header>
+
+        <form class="feedback" id="feedbackForm">
+          <div class="feedback__group">
+            <label class="feedback__label">Atención</label>
+            <div class="stars" data-name="atencion">
+              <button type="button" data-v="1">★</button>
+              <button type="button" data-v="2">★</button>
+              <button type="button" data-v="3">★</button>
+              <button type="button" data-v="4">★</button>
+              <button type="button" data-v="5">★</button>
+            </div>
+          </div>
+
+          <div class="feedback__group">
+            <label class="feedback__label">Ambiente</label>
+            <div class="stars" data-name="ambiente">
+              <button type="button" data-v="1">★</button>
+              <button type="button" data-v="2">★</button>
+              <button type="button" data-v="3">★</button>
+              <button type="button" data-v="4">★</button>
+              <button type="button" data-v="5">★</button>
+            </div>
+          </div>
+
+          <div class="feedback__group">
+            <label class="feedback__label">Comida</label>
+            <div class="stars" data-name="comida">
+              <button type="button" data-v="1">★</button>
+              <button type="button" data-v="2">★</button>
+              <button type="button" data-v="3">★</button>
+              <button type="button" data-v="4">★</button>
+              <button type="button" data-v="5">★</button>
+            </div>
+          </div>
+
+          <div class="feedback__group feedback__group--full">
+            <label class="feedback__label" for="fbName">Tu nombre (opcional)</label>
+            <input id="fbName" type="text" name="name" placeholder="Cómo te llamas" />
+          </div>
+
+          <div class="feedback__group feedback__group--full">
+            <label class="feedback__label" for="fbMsg">Comentarios</label>
+            <textarea id="fbMsg" name="message" rows="4" placeholder="Cuéntanos cómo podemos mejorar…"></textarea>
+          </div>
+
+          <button class="btn btn--primary feedback__submit" type="submit">Enviar opinión</button>
+        </form>
+      </section>
+
+      <!-- RESERVAS -->
+      <section class="section section--reservas" data-section="reservas">
+        <header class="section__header">
+          <p class="section__eyebrow">Reservaciones</p>
+          <h2 class="section__title">Mesas Disponibles</h2>
+          <p class="section__lead">Selecciona una mesa y completa los datos de tu reserva.</p>
+        </header>
+
+        <div class="reservas">
+          <div class="reservas__plano">
+            <div class="reservas__legend">
+              <span class="leg leg--free"><i></i> Disponible</span>
+              <span class="leg leg--sel"><i></i> Seleccionada</span>
+              <span class="leg leg--busy"><i></i> Ocupada</span>
+            </div>
+            <div class="tables" id="tablesGrid"></div>
+            <p class="reservas__hint">Toca una mesa disponible para seleccionarla</p>
+          </div>
+
+          <form class="reservas__form" id="reservaForm">
+            <h3>Detalles de la reserva</h3>
+            <div class="reserva-mesa-sel">
+              Mesa seleccionada: <strong id="mesaSel">—</strong>
+            </div>
+
+            <div class="row">
+              <div>
+                <label>Nombre</label>
+                <input type="text" name="nombre" placeholder="Tu nombre" required />
+              </div>
+              <div>
+                <label>Personas</label>
+                <select name="personas" required>
+                  <option value="2">2 personas</option>
+                  <option value="3">3 personas</option>
+                  <option value="4" selected>4 personas</option>
+                  <option value="6">6 personas</option>
+                  <option value="8">8 personas</option>
+                </select>
+              </div>
+            </div>
+            <div class="row">
+              <div>
+                <label>Fecha</label>
+                <input type="date" name="fecha" required />
+              </div>
+              <div>
+                <label>Hora</label>
+                <select name="hora" required>
+                  <option>16:00</option><option>17:00</option><option>18:00</option>
+                  <option selected>19:00</option><option>20:00</option><option>21:00</option>
+                  <option>22:00</option><option>23:00</option>
+                </select>
+              </div>
+            </div>
+            <label>Comentario (opcional)</label>
+            <textarea name="comentario" rows="2" placeholder="Cumpleaños, aniversario, alergias..."></textarea>
+
+            <button type="submit" class="btn btn--whatsapp">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 0C5.4 0 .1 5.4.1 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6a12 12 0 0 0 5.8 1.5h.1c6.6 0 11.9-5.4 11.9-12 0-3.2-1.2-6.2-3.5-8.4zM12 22a10 10 0 0 1-5.1-1.4l-.4-.2-3.7.9 1-3.6-.2-.4A10 10 0 1 1 22 12c0 5.5-4.5 10-10 10zm5.5-7.5l-2-1c-.3-.1-.5-.1-.7.2l-1 1.2c-.2.3-.4.3-.7.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.4.3-.6.1-.2 0-.4 0-.5l-1-2.4c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5 0-.8.4-.3.4-1 1-1 2.5s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.4 4.7l1.8.7c.8.2 1.4.2 2 .1.6-.1 2-.8 2.2-1.5.3-.8.3-1.4.2-1.5l-.3-.2z"/></svg>
+              Reservar por WhatsApp
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- LOCATION / CÓMO LLEGAR -->
+      <section class="section section--location" data-section="location">
+        <header class="section__header">
+          <p class="section__eyebrow">Visítanos</p>
+          <h2 class="section__title">Cómo Llegar</h2>
+          <p class="section__lead">Te esperamos para vivir la experiencia ÑAWI.</p>
+        </header>
+
+        <div class="location">
+          <div class="location__map">
+            <iframe
+              src="https://www.google.com/maps?q=-0.245785,-79.194568&hl=es&z=17&output=embed"
+              loading="lazy"
+              allowfullscreen=""
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Ubicación ÑAWI Resto Bar"></iframe>
+            <div class="location__pin">
+              <div class="location__pin-dot"></div>
+              <div class="location__pin-pulse"></div>
+            </div>
+          </div>
+
+          <div class="location__info">
+            <div class="info-card">
+              <span class="info-card__icon">📍</span>
+              <div>
+                <h4>Coordenadas</h4>
+                <p>0°14'44.8"S · 79°11'40.4"W</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <span class="info-card__icon">🕐</span>
+              <div>
+                <h4>Horario</h4>
+                <p>Martes a Sábado · 16:00 a 00:00</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <span class="info-card__icon">🚗</span>
+              <div>
+                <h4>Estacionamiento</h4>
+                <p>Disponible en zona</p>
+              </div>
+            </div>
+
+            <div class="location__actions">
+              <a class="btn btn--primary" href="https://www.google.com/maps/place/0%C2%B014'44.8%22S+79%C2%B011'40.4%22W/@-0.245785,-79.194568,17z/data=!3m1!4b1!4m4!3m3!8m2!3d-0.245785!4d-79.194568" target="_blank" rel="noopener">
+                🗺️ Abrir en Maps
+              </a>
+              <a class="btn btn--ghost" href="https://www.google.com/maps/dir/?api=1&destination=-0.245785,-79.194568" target="_blank" rel="noopener">
+                🧭 Cómo llegar
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <nav class="navbar" aria-label="Navegación principal">
+      <button class="nav-btn is-active" data-goto="home">
+        <span class="nav-btn__icon">🏠</span>
+        <span class="nav-btn__label">Inicio</span>
+      </button>
+      <button class="nav-btn" data-goto="menu">
+        <span class="nav-btn__icon">📖</span>
+        <span class="nav-btn__label">Menú</span>
+      </button>
+      <button class="nav-btn" data-goto="rewards">
+        <span class="nav-btn__icon">⭐</span>
+        <span class="nav-btn__label">Rewards</span>
+      </button>
+      <button class="nav-btn" data-goto="reservas">
+        <span class="nav-btn__icon">🪑</span>
+        <span class="nav-btn__label">Reservar</span>
+      </button>
+      <button class="nav-btn" data-goto="feedback">
+        <span class="nav-btn__icon">💬</span>
+        <span class="nav-btn__label">Opinar</span>
+      </button>
+      <button class="nav-btn" data-goto="location">
+        <span class="nav-btn__icon">📍</span>
+        <span class="nav-btn__label">Llegar</span>
+      </button>
+    </nav>
+
+    <!-- FAB WHATSAPP -->
+    <a class="fab-whatsapp" href="https://api.whatsapp.com/send/?phone=593982628200&text&type=phone_number&app_absent=0" target="_blank" rel="noopener" aria-label="Reservar por WhatsApp">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 0C5.4 0 .1 5.4.1 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6a12 12 0 0 0 5.8 1.5h.1c6.6 0 11.9-5.4 11.9-12 0-3.2-1.2-6.2-3.5-8.4zM12 22a10 10 0 0 1-5.1-1.4l-.4-.2-3.7.9 1-3.6-.2-.4A10 10 0 1 1 22 12c0 5.5-4.5 10-10 10zm5.5-7.5l-2-1c-.3-.1-.5-.1-.7.2l-1 1.2c-.2.3-.4.3-.7.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.4.3-.6.1-.2 0-.4 0-.5l-1-2.4c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5 0-.8.4-.3.4-1 1-1 2.5s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.4 4.7l1.8.7c.8.2 1.4.2 2 .1.6-.1 2-.8 2.2-1.5.3-.8.3-1.4.2-1.5l-.3-.2z"/></svg>
+      <span class="fab-whatsapp__pulse"></span>
+      <span class="fab-whatsapp__tooltip">Reserva por WhatsApp</span>
+    </a>
+
+  </main>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- SCRIPTS -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/preloader.js"></script>
+  <script src="assets/js/navigation.js"></script>
+  <script src="assets/js/menu.js"></script>
+  <script src="assets/js/rewards.js"></script>
+  <script src="assets/js/feedback.js"></script>
+  <script src="assets/js/reservas.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
